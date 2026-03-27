@@ -68,16 +68,16 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement list_all_as_string function in Notification repository.`
     -   [x] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Commit: `Implement receive_notification function in Notification service.`
-    -   [ ] Commit: `Implement receive function in Notification controller.`
-    -   [ ] Commit: `Implement list_messages function in Notification service.`
-    -   [ ] Commit: `Implement list function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
+    -   [x] Commit: `Create Notification service struct skeleton.`
+    -   [x] Commit: `Implement subscribe function in Notification service.`
+    -   [x] Commit: `Implement subscribe function in Notification controller.`
+    -   [x] Commit: `Implement unsubscribe function in Notification service.`
+    -   [x] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [x] Commit: `Implement receive_notification function in Notification service.`
+    -   [x] Commit: `Implement receive function in Notification controller.`
+    -   [x] Commit: `Implement list_messages function in Notification service.`
+    -   [x] Commit: `Implement list function in Notification controller.`
+    -   [x] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -89,3 +89,6 @@ This is the place for you to write reflections:
 2. Rust does not allow direct mutation of static variables like Java because it prioritizes memory safety and prevents data races at compile time. Allowing unrestricted mutation of global variables could lead to unsafe concurrent access in multi-threaded programs. Therefore, Rust requires synchronization primitives like `RwLock` or `Mutex` to safely control access. The `lazy_static` crate is used to initialize complex static variables at runtime while still maintaining thread safety.
 
 #### Reflection Subscriber-2
+1. Yes, I explored parts outside the tutorial steps, especially `src/lib.rs`. From this file, I learned how `lazy_static` is used to create global instances like `REQWEST_CLIENT` and `APP_CONFIG` that can be safely accessed across the application. I also understood how `AppConfig` manages configuration using environment variables and default values, making the application more flexible. Additionally, I learned how error handling is standardized using custom `Result` and `ErrorResponse`, ensuring consistent API responses. Overall, this gave me a better understanding of how Rocket-based application are structured.
+2. The Observer pattern makes adding new subscribers incredibly easy because the Publisher and Receivers are loosely coupled. We can seamlessly plug in more Receiver instances simply by registering their URLs via the subscribe endpoint, without needing to alter the Main app's codebase. However, spawning multiple instances of the Main app would not be as straightforward with our current implementation. Since we currently rely on an in-memory database (`DashMap`), each Main app instance would hold an isolated, unsynchronized list of subscribers. To support multiple Main apps effectively, we would need to upgrade our architecture by replacing the in-memory storage with a centralized external database so all instances share the same data.
+3. Yes, I have tried adding tests and enhancing documentation in Postman, where I wrote simple test scripts to verify response status codes and expected response body fields, which helped catch issues without manually inspecting every response. Writing documentation was also useful for noting down the expected request format and purpose of each endpoint, making it easier to revisit later. These features are especially beneficial in a Group Project where multiple people share the same Postman collection, as they reduce miscommunication about API behavior.
