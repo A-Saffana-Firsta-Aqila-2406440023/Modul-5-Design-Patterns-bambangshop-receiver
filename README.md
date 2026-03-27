@@ -59,14 +59,14 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   Open another new terminal, edit `ROCKET_PORT` in `.env` to `8003`, then execute `cargo run`.
 
 ## Mandatory Checklists (Subscriber)
--   [ ] Clone https://gitlab.com/ichlaffterlalu/bambangshop-receiver to a new repository.
+-   [x] Clone https://gitlab.com/ichlaffterlalu/bambangshop-receiver to a new repository.
 -   **STAGE 1: Implement models and repositories**
-    -   [ ] Commit: `Create Notification model struct.`
-    -   [ ] Commit: `Create SubscriberRequest model struct.`
-    -   [ ] Commit: `Create Notification database and Notification repository struct skeleton.`
-    -   [ ] Commit: `Implement add function in Notification repository.`
-    -   [ ] Commit: `Implement list_all_as_string function in Notification repository.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
+    -   [x] Commit: `Create Notification model struct.`
+    -   [x] Commit: `Create SubscriberRequest model struct.`
+    -   [x] Commit: `Create Notification database and Notification repository struct skeleton.`
+    -   [x] Commit: `Implement add function in Notification repository.`
+    -   [x] Commit: `Implement list_all_as_string function in Notification repository.`
+    -   [x] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -85,5 +85,7 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+1. `RwLock` is more suitable for this case because it distinguishes between read and write access, which is ideal for a system where notifications are frequently viewed but less often updated. While a `Mutex` provides excellent thread safety, it treats all operations as exclusive, meaning it would block multiple users from reading the list at the same time. By using `RwLock`, we can take advantage of concurrent read access, allowing the program to handle multiple notification requests simultaneously while still ensuring that only one thread can safely perform a write operation.
+2. Rust does not allow direct mutation of static variables like Java because it prioritizes memory safety and prevents data races at compile time. Allowing unrestricted mutation of global variables could lead to unsafe concurrent access in multi-threaded programs. Therefore, Rust requires synchronization primitives like `RwLock` or `Mutex` to safely control access. The `lazy_static` crate is used to initialize complex static variables at runtime while still maintaining thread safety.
 
 #### Reflection Subscriber-2
